@@ -62,7 +62,14 @@ Maybe add ", abs" tag to custom log formatter?
 		}
 	}
     ```
-    ** `ScriptHost::ProcessEvent` invokes `CallEventCallback` on a `ScriptingContext` object which invokes `LuaScriptingContext::InternalCallEventCallback`
+    * `ScriptHost::ProcessEvent` invokes `CallEventCallback` on a `ScriptingContext` object which invokes `LuaScriptingContext::InternalCallEventCallback`
+
+## Adding bankswitch event, logging
+
+1. Add event type to enum
+2. Add event to Lua mapping array
+3. Catch bankswitching in MMC3
+4. Call addTrace and processInterrupt like `CPU::IRQ` does
 
 ## MMC3
 

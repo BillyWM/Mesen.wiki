@@ -28,6 +28,7 @@
     * args: (slot, page)
 * `SelectPRGPage` calls `SetCpuMemoryMapping` in BaseMapper
     * This manipulates `_prgPages`, `_prgMemoryAccess`, `_prgMemoryType`, `_prgMemoryOffset`, byte arrays in BaseMapper.h
+    * (SetCpuMemoryMapping calls overloaded versions of itself but eventually sets these)
 * MMC3.h: see `UpdateChrMapping()`/`UpdatePrgMapping()`. Calls PRG/CHR page selection using `_registers` 8-byte array which stores values seen in register writes to `$8001`
     * `virtual void WriteRegister(uint16_t addr, uint8_t value) override`
 * What does StreamState do?

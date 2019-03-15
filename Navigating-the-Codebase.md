@@ -1,3 +1,8 @@
+## Goals
+0. Output **absolute** execution addresses and absolute addresses for ROM reads in Trace Log
+1. Let Lua log script messages
+2. Provide Lua access to mapper state, specifically PRG mappings -> absolute ROM addresses
+
 ## Trace Logger
 
 * core/TraceLogger.cpp

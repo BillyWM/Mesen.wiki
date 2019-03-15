@@ -71,6 +71,8 @@ Maybe add ", abs" tag to custom log formatter?
 3. Catch bankswitching in MMC3
 4. Call addTrace and processInterrupt like `CPU::IRQ` does
 
+Also can add `TraceLog` function to `LuaApi::Log`
+
 ## MMC3
 
 * core/MMC3.h (no CPP file), inherits BaseMapper.h/.cpp

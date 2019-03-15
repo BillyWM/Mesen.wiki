@@ -25,6 +25,7 @@
 		SelectCHRPage(0, 0);
 	}
     ```
+    * args: (slot, page)
 * MMC3.h: see `UpdateChrMapping()`/`UpdatePrgMapping()`. Calls PRG/CHR page selection using `_registers` 8-byte array which stores values seen in register writes to `$8001`
     * `virtual void WriteRegister(uint16_t addr, uint8_t value) override`
 * What does StreamState do?

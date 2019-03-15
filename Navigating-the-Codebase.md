@@ -3,6 +3,8 @@
 1. Let Lua log script messages
 2. Provide Lua access to mapper state, specifically PRG mappings -> absolute ROM addresses
 
+Maybe add ", abs" tag to custom log formatter?
+
 ## Trace Logger
 
 * core/TraceLogger.cpp
@@ -25,6 +27,23 @@
 
 * `LuaApi::Log(lua_State *lua)` in `LuaApi.cpp` logs to script context log. Used for `emu.log` calls from script, as well as internal log calls
 * **Add a new "emu.traceLog" function to API?**
+* **Add "bankswitch" event type to `addEventCallback` API?**
+* New functions are defined in mapping array in `LuaApi::GetLibrary`
+    * `{ "addEventCallback", LuaApi::RegisterEventCallback },`
+    * Same function pushes all the enums into Lua context e.g.
+    ```
+	lua_pushliteral(lua, "eventType");
+	lua_newtable(lua);
+	lua_pushintvalue(reset, EventType::Reset);
+    ```
+* `EventType` enum in `DebuggerTypes.h`
+* ~~Events handled by debugger in `Debugger::ProcessEvent(EventType type)`~~
+    * ~~For debug events, calls e.g. `AddDebugEvent(DebugEventType::Nmi);`~~
+    * **This appears to be for the "Event Viewer" pane in GUI, not related to logging.**
+* `LuaApi::RegisterEventCallback(lua_State *lua)` pushes relevant info into Lua (?) and calls `RegisterEventCallback` on ScriptingContext, creating a link between Lua and ScriptingContext:
+    * `_context->RegisterEventCallback(type, reference);`
+* ScriptingContext executes via `ScriptingContext::CallEventCallback(EventType type)` which calls `InternalCallEventCallback` which ends up calling `LuaScriptingContext::InternalCallEventCallback(EventType type)`
+
 
 ## MMC3
 

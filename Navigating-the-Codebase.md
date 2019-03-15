@@ -50,7 +50,19 @@ Maybe add ", abs" tag to custom log formatter?
 * `LuaApi::RegisterEventCallback(lua_State *lua)` pushes relevant info into Lua (?) and calls `RegisterEventCallback` on ScriptingContext, creating a link between Lua and ScriptingContext:
     * `_context->RegisterEventCallback(type, reference);`
 * ScriptingContext executes via `ScriptingContext::CallEventCallback(EventType type)` which calls `InternalCallEventCallback` which ends up calling `LuaScriptingContext::InternalCallEventCallback(EventType type)`
-
+* **How do registered event types actually get triggered?**
+    * Logging path for e.g. IRQ/NMI event goes...
+    * `TraceLogger::LogExtraInfo` <-- `Debugger::AddTrace` <-- `Console::DebugAddTrace` <-- `CPU::IRQ()`
+    * This explains logging an event as a Trace Log line, but how is the event communicated to Lua?
+    * ... CPU::IRQ() also kicks off `Debugger::ProcessEvent` which invokes an event on a ScriptHost instance
+    ```
+	if(_hasScript) {
+		for(shared_ptr<ScriptHost> &script : _scripts) {
+			script->ProcessEvent(type);
+		}
+	}
+    ```
+    ** `ScriptHost::ProcessEvent` invokes `CallEventCallback` on a `ScriptingContext` object which invokes `LuaScriptingContext::InternalCallEventCallback`
 
 ## MMC3
 

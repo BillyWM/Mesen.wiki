@@ -19,7 +19,7 @@
 * ScriptingContext has `Log` and `GetLog`, stores internal `_logRows`
 * `ScriptHost::GetLog()` returns log from a ScriptingContext instance
     * `Debugger::GetScriptLog` gets it from ScriptHost
-* Generic log doesn't have source or ordering information; can't cleanly integrate with TraceLogger. Would just have to hack it in: add generic log lines to trace log as well as they're generated.
+* Generic log doesn't have source or ordering information; **can't cleanly integrate with TraceLogger**. Would just have to hack it in: add generic log lines to trace log as well as they're generated.
 
 ## MMC3
 

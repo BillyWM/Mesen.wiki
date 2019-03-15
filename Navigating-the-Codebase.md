@@ -7,7 +7,7 @@
 ## MMC3
 
 * core/MMC3.h (no CPP file), inherits BaseMapper.h/.cpp
-* Look at NROM.h as example. Just sets PRG, CHR pages and overrides prg/chr size accessors
+* Look at NROM.h as simple mapper example (vs BaseMapper which has dozens of methods)
     ```
 	virtual uint16_t GetPRGPageSize() override { return 0x4000; }
 	virtual uint16_t GetCHRPageSize() override { return 0x2000; }
@@ -20,3 +20,6 @@
 		SelectCHRPage(0, 0);
 	}
     ```
+* MMC3.h: see `UpdateChrMapping()`/`UpdatePrgMapping()`. Calls PRG/CHR page selection using `_registers` 8-byte array which stores values seen in register writes to `$8001`
+    * `virtual void WriteRegister(uint16_t addr, uint8_t value) override`
+* What does StreamState do?

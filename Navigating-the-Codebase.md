@@ -14,6 +14,11 @@
     * `SetOptions(TraceLoggerOptions options)` builds `_rowParts` and `GetTraceRow()` puts them together into string.
     * Since `GetTraceRow()` builds from `DisassemblyInfo`, `PPUDebugState`, `State` (cpu state), **just need to provide absolute address information via one of these**
 
+## Script logs / other logs
+
+* ScriptingContext has `Log` and `GetLog`, stores internal `_logRows`
+* `ScriptHost::GetLog()` returns log from a ScriptingContext instance
+
 ## MMC3
 
 * core/MMC3.h (no CPP file), inherits BaseMapper.h/.cpp

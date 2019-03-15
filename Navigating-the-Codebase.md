@@ -21,6 +21,11 @@
     * `Debugger::GetScriptLog` gets it from ScriptHost
 * Generic log doesn't have source or ordering information; **can't cleanly integrate with TraceLogger**. Would just have to hack it in: add generic log lines to trace log as well as they're generated.
 
+## Lua
+
+* `LuaApi::Log(lua_State *lua)` in `LuaApi.cpp` logs to script context log. Used for `emu.log` calls from script, as well as internal log calls
+* **Add a new "emu.traceLog" function to API?**
+
 ## MMC3
 
 * core/MMC3.h (no CPP file), inherits BaseMapper.h/.cpp

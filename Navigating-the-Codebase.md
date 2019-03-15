@@ -73,6 +73,10 @@ Maybe add ", abs" tag to custom log formatter?
 
 Also can add `TraceLog` function to `LuaApi::Log`
 
+**MINIMUM NEEDED**:
+1. Lua-trappable bankswitch event **AND** `emu.traceLog`
+2. OR directly dumping bankswitch events into trace log
+
 ## MMC3
 
 * core/MMC3.h (no CPP file), inherits BaseMapper.h/.cpp

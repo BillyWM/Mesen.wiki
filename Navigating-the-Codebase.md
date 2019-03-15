@@ -9,6 +9,8 @@
     * `void GetTraceRow(string &output, State &cpuState, PPUDebugState &ppuState, DisassemblyInfo &disassemblyInfo)`
     * `State` defined in types.h, `PPUDebugState` in DebuggerTypes.h
     * `LogExtraInfo(const char *log, uint32_t cycleCount)` is a free string for NMI or IRQ event logging etc
+        * Called from `Debugger::AddTrace(const char* log)`
+        * AddTrace in turn called from `CPU.cpp` (for IRQ, NMI, OAM DMA, DMC DMA)
     * `SetOptions(TraceLoggerOptions options)` builds `_rowParts` and `GetTraceRow()` puts them together into string.
     * Since `GetTraceRow()` builds from `DisassemblyInfo`, `PPUDebugState`, `State` (cpu state), **just need to provide absolute address information via one of these**
 

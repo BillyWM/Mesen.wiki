@@ -31,6 +31,7 @@
     * (SetCpuMemoryMapping calls overloaded versions of itself but eventually sets these)
 * MMC3.h: see `UpdateChrMapping()`/`UpdatePrgMapping()`. Calls PRG/CHR page selection using `_registers` 8-byte array which stores values seen in register writes to `$8001`
     * `virtual void WriteRegister(uint16_t addr, uint8_t value) override`
-* What does StreamState do?
+    * Useful? Not for abs. mapping. 
+* What does StreamState (in mapper code) do?
 * Of interest? `GetAbsoluteAddressAndType` in BaseMapper
 * Of interest? `ToAbsolutePrgAddress` in MemoryManager
